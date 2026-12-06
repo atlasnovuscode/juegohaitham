@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UNITED 34 · Fútbol Anime Ghibli &amp; Consola</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       UNITED 34 · ESTÉTICA STUDIO GHIBLI + ANIME DEPORTIVO + MENÚ DE CONSOLA
+       ========================================================================= */
+    :root {
+      --sky-top: #6cb8e3;
+      --sky-mid: #bfe5f7;
+      --sky-horizon: #fdf4d4;
+      --meadow-light: #88cf5f;
+      --meadow-mid: #55a443;
+      --meadow-deep: #2e6d31;
+      --cream-card: rgba(255, 250, 236, 0.93);
+      --ink-ghibli: #1b3128;
+      --amber-sun: #f5b638;
+      --terracotta: #df6948;
+      --console-glow: rgba(125, 211, 252, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-ghibli);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 43%, var(--sky-horizon) 71%, var(--meadow-light) 71.15%, var(--meadow-deep) 100%);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-ghibli {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Fondo atmosférico animado tipo Ghibli */
+    .ghibli-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun-disc {
+      position: absolute;
+      top: 4%;
+      right: 8%;
+      width: clamp(76px, 11vw, 132px);
+      height: clamp(76px, 11vw, 132px);
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fffbe0 25%, #ffe07d 68%, rgba(255, 224, 125, 0) 100%);
+      box-shadow: 0 0 64px rgba(255, 236, 150, 0.9);
+      animation: sunPulse 7s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 253, 246, 0.88);
+      border-radius: 999px;
+      filter: drop-shadow(0 8px 16px rgba(34, 87, 112, 0.09));
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 253, 246, 0.92);
+      border-radius: 999px;
+    }
+
+    .cloud-1 {
+      top: 8%;
+      left: -180px;
+      width: 170px;
+      height: 46px;
+      animation: driftCloud 46s linear infinite;
+    }
+    .cloud-1::before { width: 76px; height: 76px; top: -36px; left: 24px; }
+    .cloud-1::after { width: 58px; height: 58px; top: -24px; left: 82px; }
+
+    .cloud-2 {
+      top: 17%;
+      left: -240px;
+      width: 210px;
+      height: 52px;
+      opacity: 0.78;
+      animation: driftCloud 64s linear -21s infinite;
+    }
+    .cloud-2::before { width: 92px; height: 92px; top: -42px; left: 32px; }
+    .cloud-2::after { width: 68px; height: 68px; top: -28px; left: 104px; }
+
+    .cloud-3 {
+      top: 11%;
+      left: -150px;
+      width: 135px;
+      height: 36px;
+      opacity: 0.72;
+      animation: driftCloud 38s linear -12s infinite;
+    }
+    .cloud-3::before { width: 58px; height: 58px; top: -26px; left: 18px; }
+    .cloud-3::after { width: 44px; height: 44px; top: -18px; left: 62px; }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 340px)); }
+    }
+
+    /* Tarjetas ilustradas Ghibli + toque de consola */
+    .ghibli-card {
+      background: var(--cream-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 34px rgba(24, 58, 43, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      border-radius: 1.5rem;
+    }
+
+    .console-dock {
+      background: linear-gradient(135deg, rgba(16, 36, 54, 0.92), rgba(24, 62, 68, 0.9));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(186, 230, 253, 0.55);
+      box-shadow:
+        0 16px 38px rgba(12, 28, 44, 0.28),
+        0 0 28px var(--console-glow);
+      border-radius: 1.65rem;
+      color: #f8fafc;
+    }
+
+    /* Botones táctiles grandes tipo mando / madera pintada */
+    .ghibli-btn {
+      position: relative;
+      border-radius: 1.15rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .ghibli-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .ghibli-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-sun {
+      background: linear-gradient(180deg, #ffd25e 0%, #f3a829 100%);
+      color: #272010;
+      border: 2px solid #fff0b8;
+      box-shadow: 0 5px 0 #c57c12, 0 10px 20px rgba(197, 124, 18, 0.28);
+    }
+
+    .btn-meadow {
+      background: linear-gradient(180deg, #74ca52 0%, #449c37 100%);
+      color: #ffffff;
+      border: 2px solid #b8f29c;
+      box-shadow: 0 5px 0 #296920, 0 10px 20px rgba(41, 105, 32, 0.26);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #6dc3ec 0%, #3790c4 100%);
+      color: #ffffff;
+      border: 2px solid #c2eaff;
+      box-shadow: 0 5px 0 #215f85, 0 10px 20px rgba(33, 95, 133, 0.24);
+    }
+
+    .btn-terracotta {
+      background: linear-gradient(180deg, #f38564 0%, #d35737 100%);
+      color: #ffffff;
+      border: 2px solid #ffc4b0;
+      box-shadow: 0 5px 0 #99361c, 0 10px 20px rgba(153, 54, 28, 0.24);
+    }
+
+    .btn-cream {
+      background: linear-gradient(180deg, #fffdf7 0%, #f4ebd2 100%);
+      color: #1f362c;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 0 #cfc19d, 0 8px 16px rgba(31, 54, 44, 0.14);
+    }
+
+    /* Tarjetas de personajes de anime */
+    .char-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .char-card.selected {
+      border-color: #f59e0b;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.28), 0 0 0 3px rgba(254, 240, 138, 0.85);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 252, 235, 0.98) 0%, rgba(254, 243, 199, 0.92) 100%);
+    }
+
+    /* Canvas táctil optimizado para iPad */
+    .game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      border-radius: 1.25rem;
+    }
+
+    /* Sacudida dramática de tiro especial / impacto */
+    @keyframes impactShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-4px, 3px) rotate(-0.5deg); }
+      40% { transform: translate(4px, -3px) rotate(0.5deg); }
+      60% { transform: translate(-3px, -2px) rotate(-0.3deg); }
+      80% { transform: translate(3px, 2px) rotate(0.3deg); }
+    }
+
+    .impact-shake {
+      animation: impactShake 0.28s ease-in-out;
+    }
+
+    /* Introducción estilo consola PlayStation + Anime */
+    #intro-boot-screen {
+      background: radial-gradient(circle at 50% 35%, #183a5a 0%, #0d1f33 62%, #07111d 100%);
+    }
+
+    @keyframes bootGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .boot-orb {
+      animation: bootGlow 3.2s ease-in-out infinite;
+    }
+
+    .toast-banner {
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ghibli-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .ghibli-scroll::-webkit-scrollbar-track {
+      background: rgba(235, 226, 200, 0.45);
+      border-radius: 999px;
+    }
+    .ghibli-scroll::-webkit-scrollbar-thumb {
+      background: rgba(70, 156, 56, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Escenario atmosférico animado de fondo -->
+  <div class="ghibli-backdrop" aria-hidden="true">
+    <div class="sun-disc"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- =======================================================================
+       SECUENCIA DE INTRODUCCIÓN ESTILO CONSOLA PLAYSTATION + ANIME GHIBLI
+       ======================================================================= -->
+  <div id="intro-boot-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-5 sm:p-8 text-white overflow-hidden">
+    <!-- Halo luminoso de consola -->
+    <div class="boot-orb absolute w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-4xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-widest uppercase text-sky-200/90">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span>UNITED 34 SYSTEM · DISC 01</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-replay-intro" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/25 text-sky-100 cursor-pointer">
+          ↻ Repetir Intro
+        </button>
+        <button id="btn-skip-intro" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-lg cursor-pointer">
+          Saltar Intro ⏭
+        </button>
+      </div>
+    </div>
+
+    <!-- Escenas animadas de introducción -->
+    <div class="relative z-10 max-w-3xl w-full text-center space-y-5 my-auto">
+      <!-- Símbolos de mando tipo consola -->
+      <div class="flex items-center justify-center gap-4 text-base sm:text-lg font-black tracking-wider">
+        <span class="text-emerald-400">△</span>
+        <span class="text-rose-400">○</span>
+        <span class="text-sky-400">✕</span>
+        <span class="text-fuchsia-300">□</span>
+      </div>
+
+      <div id="intro-stage-tag" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/35 text-sky-200 text-xs sm:text-sm font-bold tracking-wide">
+        <span>✦</span>
+        <span id="intro-stage-label">CONSOLA PRADERA PRESENTA</span>
+      </div>
+
+      <h2 id="intro-main-title" class="font-ghibli text-4xl sm:text-6xl font-black tracking-tight text-amber-200 drop-shadow-[0_6px_24px_rgba(0,0,0,0.55)]">
+        UNITED 34
+      </h2>
+
+      <p id="intro-subtitle" class="text-sm sm:text-lg text-sky-100/90 max-w-2xl mx-auto leading-relaxed font-medium">
+        Donde el viento de la colina encuentra el disparo de un delantero con el dorsal #34.
+      </p>
+
+      <!-- Vista previa de los 4 héroes de anime en la introducción -->
+      <div id="intro-cast-preview" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-2 text-left"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+      <div class="text-xs text-sky-200/75 font-medium">
+        Toca <strong>Entrar al Menú</strong> o <strong>Saltar Intro</strong> en cualquier momento · Optimizado para iPad
+      </div>
+      <button id="btn-enter-menu" type="button" class="ghibli-btn btn-sun px-6 py-3 text-sm sm:text-base">
+        ▶ Entrar al Menú de UNITED 34
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       APLICACIÓN PRINCIPAL DE UNITED 34
+       ======================================================================= -->
+  <div id="app-shell" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-5 min-h-screen flex flex-col gap-3 sm:gap-4">
+
+    <!-- Cabecera principal + acceso a menú de consola y repetición de intro -->
+    <header class="ghibli-card px-4 py-3 sm:px-6 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-200 via-emerald-200 to-sky-200 border-2 border-white shadow flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="25" r="15" fill="#fffdf7" stroke="#1b3128" stroke-width="2.4"/>
+            <polygon points="24,17 30,21.5 27.7,28.5 20.3,28.5 18,21.5" fill="#1b3128"/>
+            <path d="M24 10V17M39 22L30 21.5M34 37L27.7 28.5M14 37L20.3 28.5M9 22L18 21.5" stroke="#1b3128" stroke-width="2" stroke-linecap="round"/>
+            <path d="M31 11C37 8 42 10 43 15C38 17 34 15 31 11Z" fill="#69bd45" stroke="#2c6925" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-ghibli text-xl sm:text-2xl font-black tracking-tight text-emerald-950">
+              UNITED 34
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              ANIME GHIBLI · CONSOLA
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-900/80 font-medium truncate">
+            Capitán activo: <strong id="header-active-hero">Renji Kaze (#34)</strong> · <span id="header-active-skill">Viento de Pradera</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+        <button id="btn-show-intro-again" type="button" class="ghibli-btn btn-cream px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🎬</span>
+          <span class="hidden sm:inline">Intro</span>
+        </button>
+        <button id="btn-toggle-guide" type="button" class="ghibli-btn btn-cream px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>📖</span>
+          <span>Guía</span>
+        </button>
+        <button id="btn-sound" type="button" class="ghibli-btn btn-sky px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" aria-label="Activar o desactivar sonido">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden md:inline">Sonido</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menú principal estilo consola: Modos + Plantilla de Personajes de Anime -->
+    <section class="console-dock p-3.5 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200/20 pb-3">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-sky-300">
+            Menú Principal · Consola UNITED 34
+          </div>
+          <h2 class="font-ghibli text-lg sm:text-xl font-bold text-white">
+            Elige Modo de Juego y Protagonista de Anime
+          </h2>
+        </div>
+        <div class="text-xs text-sky-100/85 font-semibold bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+          Toca un personaje para cargar su estadística y disparo especial
+        </div>
+      </div>
+
+      <!-- Selector de 3 Modos -->
+      <nav aria-label="Modos de juego de UNITED 34" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <button id="tab-aim" type="button" data-mode="aim" class="mode-tab ghibli-btn btn-sun p-3 sm:p-3.5 text-left flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl shrink-0">🎯</span>
+          <div class="min-w-0">
+            <div class="font-ghibli font-bold text-sm sm:text-base leading-tight">1. Puntería UNITED 34</div>
+            <div class="text-[11px] sm:text-xs opacity-85 font-semibold truncate">Gana por puntería, brisa y dianas</div>
+          </div>
+        </button>
+
+        <button id="tab-tactics" type="button" data-mode="tactics" class="mode-tab ghibli-btn btn-cream p-3 sm:p-3.5 text-left flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl shrink-0">♟️</span>
+          <div class="min-w-0">
+            <div class="font-ghibli font-bold text-sm sm:text-base leading-tight">2. Partido Estratégico</div>
+            <div class="text-[11px] sm:text-xs opacity-80 font-semibold truncate">Táctica por turnos estilo FIFA / Anime</div>
+          </div>
+        </button>
+
+        <button id="tab-chain" type="button" data-mode="chain" class="mode-tab ghibli-btn btn-cream p-3 sm:p-3.5 text-left flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl shrink-0">🍃</span>
+          <div class="min-w-0">
+            <div class="font-ghibli font-bold text-sm sm:text-base leading-tight">3. Pases y Espíritus</div>
+            <div class="text-[11px] sm:text-xs opacity-80 font-semibold truncate">Encadena pases esquivando sombras</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Selector de Personajes Originales de Anime (4 personajes con SVG) -->
+      <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+    </section>
+
+    <!-- Banner explicativo integrado en la página -->
+    <section id="intro-guide-banner" class="ghibli-card p-4 sm:p-5 border-2 border-amber-200/90">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">
+            <span>⚽ Explicación del Juego · UNITED 34</span>
+            <span>·</span>
+            <span>iPad Táctil &amp; GitHub Pages</span>
+          </div>
+          <h2 class="font-ghibli text-lg sm:text-xl font-bold text-emerald-950">
+            Cómo jugar y ganar en UNITED 34
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-950/85 leading-relaxed max-w-4xl">
+            En <strong>Puntería UNITED 34</strong> ganas alcanzando la <strong>Meta de Puntos</strong> antes de agotar tus tiros: arrastra con el dedo en tu iPad o con el ratón para apuntar, observa la curva de la <strong>brisa</strong> en la trayectoria punteada, acierta en las dianas doradas y activa el <strong>Tiro Especial</strong> cuando cargues tu Aura. También puedes jugar al <strong>Partido Estratégico</strong> por turnos o al <strong>Desafío de Pases y Espíritus</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          <button id="btn-open-full-rules" type="button" class="ghibli-btn btn-meadow px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+            Ver Reglas Completas
+          </button>
+          <button id="btn-dismiss-banner" type="button" class="ghibli-btn btn-cream px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+            Ocultar aviso
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notificación flotante de jugadas y técnicas -->
+    <div id="feedback-toast" class="hidden toast-banner ghibli-card px-4 py-2.5 border-2 border-emerald-300 flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-emerald-950">
+      <span id="feedback-toast-text">¡Silbato inicial de UNITED 34!</span>
+      <button id="btn-close-toast" type="button" class="text-emerald-800 hover:text-emerald-950 px-2 py-0.5 rounded-lg bg-emerald-100/80">✕</button>
+    </div>
+
+    <!-- =====================================================================
+         MODO 1: PUNTERÍA UNITED 34 (GANAR POR PUNTERÍA + TIRO ESPECIAL)
+         ===================================================================== -->
+    <main id="panel-aim" class="mode-panel space-y-3 sm:space-y-4">
+      <div id="aim-shake-box" class="ghibli-card p-3 sm:p-4">
+        <!-- Métricas principales -->
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 sm:gap-2.5 mb-3">
+          <div class="bg-white/80 rounded-2xl p-2.5 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Puntos Puntería</div>
+            <div id="aim-score" class="font-ghibli text-xl sm:text-2xl font-extrabold text-emerald-950">0</div>
+          </div>
+          <div class="bg-amber-50/90 rounded-2xl p-2.5 border border-amber-300/75">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75">Meta Victoria</div>
+            <div id="aim-goal" class="font-ghibli text-xl sm:text-2xl font-extrabold text-amber-700">180</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-2.5 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Tiros</div>
+            <div id="aim-shots" class="font-ghibli text-xl sm:text-2xl font-extrabold text-sky-800">7</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-2.5 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Racha</div>
+            <div id="aim-streak" class="font-ghibli text-xl sm:text-2xl font-extrabold text-rose-600">x1.0</div>
+          </div>
+          <div class="bg-purple-50/90 rounded-2xl p-2.5 border border-purple-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-900/75">Aura Técnica</div>
+            <div id="aim-aura" class="font-ghibli text-lg sm:text-xl font-extrabold text-purple-800">0 / 100 ⚡</div>
+          </div>
+          <div class="bg-sky-50/90 rounded-2xl p-2.5 border border-sky-200/80 flex flex-col justify-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-900/75">Brisa Colina</div>
+            <div id="aim-wind" class="font-ghibli text-xs sm:text-sm font-extrabold text-sky-950 mt-0.5">🍃 Calma (0.0)</div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso hacia la victoria por puntería -->
+        <div class="mb-3">
+          <div class="flex items-center justify-between text-xs font-bold text-emerald-950/80 mb-1">
+            <span>Progreso hacia la Victoria por Puntería</span>
+            <span id="aim-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-3.5 bg-emerald-950/10 rounded-full overflow-hidden p-0.5 border border-emerald-900/15">
+            <div id="aim-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Lienzo interactivo de puntería para iPad -->
+        <div class="relative w-full h-[390px] sm:h-[460px] md:h-[495px] rounded-[1.25rem] overflow-hidden border-2 border-emerald-950/15 shadow-inner bg-sky-200">
+          <canvas id="canvas-aim" class="game-canvas"></canvas>
+
+          <!-- Overlay de fin de ronda -->
+          <div id="aim-end-overlay" class="hidden absolute inset-0 bg-emerald-950/50 backdrop-blur-sm flex items-center justify-center p-4 z-20">
+            <div class="ghibli-card max-w-md w-full p-5 sm:p-6 text-center space-y-3 border-2 border-amber-200">
+              <div id="aim-end-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+                ¡Ronda completada!
+              </div>
+              <h3 id="aim-end-title" class="font-ghibli text-2xl font-extrabold text-emerald-950">
+                ¡Victoria por Puntería!
+              </h3>
+              <p id="aim-end-desc" class="text-sm text-emerald-900/85 leading-relaxed">
+                Has superado la meta de precisión en UNITED 34.
+              </p>
+              <div class="grid grid-cols-2 gap-2 py-2 text-left bg-amber-50/85 rounded-2xl px-3.5 border border-amber-200/70">
+                <div>
+                  <div class="text-[11px] font-bold text-amber-900/70">Puntuación Final</div>
+                  <div id="aim-final-score" class="font-ghibli text-lg font-extrabold text-emerald-950">0</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold text-amber-900/70">Récord del Modo</div>
+                  <div id="aim-best-score" class="font-ghibli text-lg font-extrabold text-amber-700">0</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                <button id="aim-replay-btn" type="button" class="ghibli-btn btn-sun px-5 py-2.5 text-sm">
+                  Repetir Ronda
+                </button>
+                <button id="aim-next-level-btn" type="button" class="ghibli-btn btn-meadow px-5 py-2.5 text-sm">
+                  Siguiente Nivel (+Meta)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles inferiores táctiles para iPad -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs sm:text-sm text-emerald-950/85 font-medium flex items-center gap-2">
+            <span>👆</span>
+            <span>Arrastra desde el balón para apuntar y suelta para chutar.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="aim-special-btn" type="button" disabled class="ghibli-btn btn-sky px-3.5 py-2 text-xs sm:text-sm">
+              ⚡ Tiro Especial (100 Aura)
+            </button>
+            <button id="aim-new-wind-btn" type="button" class="ghibli-btn btn-cream px-3.5 py-2 text-xs sm:text-sm">
+              🍃 Cambiar Brisa
+            </button>
+            <button id="aim-restart-btn" type="button" class="ghibli-btn btn-terracotta px-4 py-2 text-xs sm:text-sm">
+              ↻ Reiniciar
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         MODO 2: PARTIDO ESTRATÉGICO (TÁCTICO POR TURNOS)
+         ===================================================================== -->
+    <main id="panel-tactics" class="mode-panel hidden space-y-3 sm:space-y-4">
+      <div class="ghibli-card p-3 sm:p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-3">
+          <div class="bg-emerald-50/90 rounded-2xl p-2.5 sm:p-3 border border-emerald-300/70">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/75">Goles UNITED 34</div>
+            <div id="tac-goals-player" class="font-ghibli text-xl sm:text-2xl font-extrabold text-emerald-800">0</div>
+          </div>
+          <div class="bg-rose-50/90 rounded-2xl p-2.5 sm:p-3 border border-rose-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-800/75">Goles Rival</div>
+            <div id="tac-goals-rival" class="font-ghibli text-xl sm:text-2xl font-extrabold text-rose-700">0</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-2.5 sm:p-3 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Turno</div>
+            <div id="tac-turn" class="font-ghibli text-xl sm:text-2xl font-extrabold text-sky-800">1 / 8</div>
+          </div>
+          <div class="bg-amber-50/90 rounded-2xl p-2.5 sm:p-3 border border-amber-300/70">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75">Energía Táctica</div>
+            <div id="tac-energy" class="font-ghibli text-xl sm:text-2xl font-extrabold text-amber-700">4 / 5 ⚡</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-3">
+          <div class="lg:col-span-8 relative h-[320px] sm:h-[370px] rounded-[1.25rem] overflow-hidden border-2 border-emerald-950/15">
+            <canvas id="canvas-tactics" class="game-canvas"></canvas>
+          </div>
+          <div class="lg:col-span-4 bg-white/85 rounded-2xl p-3.5 border border-emerald-900/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-ghibli font-bold text-sm sm:text-base text-emerald-950">Bitácora de UNITED 34</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Por Turnos</span>
+              </div>
+              <div id="tac-log" class="space-y-1.5 text-xs text-emerald-950/85 max-h-[210px] overflow-y-auto ghibli-scroll pr-1"></div>
+            </div>
+            <div class="pt-2 mt-2 border-t border-emerald-900/10 flex items-center justify-between text-[11px] font-bold text-emerald-900/75">
+              <span id="tac-zone-label">Zona del balón: Centro del Campo</span>
+              <button id="tac-reset-btn" type="button" class="underline text-emerald-800 hover:text-emerald-950">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button id="tac-btn-advance" type="button" class="ghibli-btn btn-meadow p-3 text-left">
+            <div class="flex items-center justify-between font-bold text-sm">
+              <span>🏃 Avance y Regate</span>
+              <span class="text-xs bg-black/15 px-2 py-0.5 rounded-full">1 ⚡</span>
+            </div>
+            <div class="text-[11px] opacity-95 mt-0.5">Sube de zona y gana terreno ofensivo.</div>
+          </button>
+
+          <button id="tac-btn-pass" type="button" class="ghibli-btn btn-sky p-3 text-left">
+            <div class="flex items-center justify-between font-bold text-sm">
+              <span>🎯 Pase al Hueco</span>
+              <span class="text-xs bg-black/15 px-2 py-0.5 rounded-full">1 ⚡</span>
+            </div>
+            <div class="text-[11px] opacity-95 mt-0.5">Prepara una ocasión clara de gol.</div>
+          </button>
+
+          <button id="tac-btn-shot" type="button" class="ghibli-btn btn-sun p-3 text-left">
+            <div class="flex items-center justify-between font-bold text-sm">
+              <span>⚽ Disparo Especial</span>
+              <span class="text-xs bg-black/10 px-2 py-0.5 rounded-full">2 ⚡</span>
+            </div>
+            <div class="text-[11px] opacity-95 mt-0.5">Chuta a gol potenciado por tu personaje.</div>
+          </button>
+
+          <button id="tac-btn-rest" type="button" class="ghibli-btn btn-cream p-3 text-left">
+            <div class="flex items-center justify-between font-bold text-sm">
+              <span>🍃 Bloque y Respiro</span>
+              <span class="text-xs bg-emerald-900/10 px-2 py-0.5 rounded-full">+2 ⚡</span>
+            </div>
+            <div class="text-[11px] opacity-85 mt-0.5">Recupera energía y frena al rival.</div>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         MODO 3: DESAFÍO DE PASES Y ESPÍRITUS
+         ===================================================================== -->
+    <main id="panel-chain" class="mode-panel hidden space-y-3 sm:space-y-4">
+      <div class="ghibli-card p-3 sm:p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-3">
+          <div class="bg-white/80 rounded-2xl p-2.5 sm:p-3 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Puntos de Combo</div>
+            <div id="chain-score" class="font-ghibli text-xl sm:text-2xl font-extrabold text-emerald-950">0</div>
+          </div>
+          <div class="bg-amber-50/90 rounded-2xl p-2.5 sm:p-3 border border-amber-300/70">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900/75">Cadena Actual</div>
+            <div id="chain-combo" class="font-ghibli text-xl sm:text-2xl font-extrabold text-amber-700">0 aciertos</div>
+          </div>
+          <div class="bg-white/80 rounded-2xl p-2.5 sm:p-3 border border-emerald-900/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Balones</div>
+            <div id="chain-lives" class="font-ghibli text-xl sm:text-2xl font-extrabold text-rose-600">⚽⚽⚽</div>
+          </div>
+          <div class="bg-sky-50/90 rounded-2xl p-2.5 sm:p-3 border border-sky-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-900/75">Objetivo Ronda</div>
+            <div id="chain-goal" class="font-ghibli text-xl sm:text-2xl font-extrabold text-sky-900">200 pts</div>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[380px] sm:h-[450px] rounded-[1.25rem] overflow-hidden border-2 border-emerald-950/15">
+          <canvas id="canvas-chain" class="game-canvas"></canvas>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs sm:text-sm text-emerald-950/80 font-medium">
+            🍃 Golpea las <strong>Postas de Pase</strong> en orden esquivando los <strong>Espíritus Oscuros</strong> para multiplicar tu puntuación.
+          </div>
+          <button id="chain-restart-btn" type="button" class="ghibli-btn btn-meadow px-4 py-2 text-xs sm:text-sm">
+            ↻ Nuevo Desafío
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Pie de página con guía de GitHub Pages -->
+    <footer class="ghibli-card px-4 py-3 text-xs text-emerald-950/80 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        <strong>UNITED 34</strong> · Archivo único listo para <strong>GitHub Pages</strong> (sube este archivo como <code class="px-1.5 py-0.5 rounded bg-emerald-900/10 font-bold">index.html</code> a tu repositorio y activa GitHub Pages).
+      </div>
+      <button id="btn-footer-guide" type="button" class="font-bold text-emerald-800 hover:text-emerald-950 underline">
+        Abrir guía completa
+      </button>
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       MODAL DE REGLAS Y PERSONAJES DE UNITED 34
+       ======================================================================= -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-emerald-950/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="ghibli-card max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden border-2 border-amber-200">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-100/90 via-emerald-100/80 to-sky-100/90 border-b border-emerald-900/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h2 class="font-ghibli text-lg sm:text-xl font-extrabold text-emerald-950">Guía Completa · UNITED 34</h2>
+            <p class="text-xs text-emerald-900/75 font-semibold">Personajes originales, puntería, estrategia y controles en iPad</p>
+          </div>
+        </div>
+        <button id="btn-close-rules" type="button" class="ghibli-btn btn-cream px-3 py-1.5 text-sm font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto ghibli-scroll space-y-4 text-sm text-emerald-950/90 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200">
+          <h3 class="font-ghibli font-bold text-base text-amber-950 mb-1">🎯 1. Puntería UNITED 34 (Objetivo Principal)</h3>
+          <p>
+            Alcanza la <strong>Meta de Puntos</strong> antes de que terminen tus tiros. Arrastra desde el balón para apuntar, calcula cómo la <strong>brisa</strong> curva la trayectoria punteada, acierta en las dianas doradas y pulsa <strong>Tiro Especial (100 Aura)</strong> cuando llenes el medidor para ejecutar un disparo potente que ignora parte de la resistencia rival.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200">
+          <h3 class="font-ghibli font-bold text-base text-emerald-950 mb-1">🌟 2. Plantilla Original de Personajes</h3>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+            <li><strong>Renji Kaze (#34) · Delantero:</strong> Técnica <em>Viento de Pradera</em> (potencia de tiro alta y gran precisión en dianas).</li>
+            <li><strong>Sora Hoshi (#10) · Mediapunta:</strong> Técnica <em>Cometa de Cielo</em> (carga rápida de Aura y gran efecto de curva).</li>
+            <li><strong>Haru Mori (#7) · Carrilero:</strong> Técnica <em>Raíz Esmeralda</em> (avance táctico firme y estabilidad ante la brisa).</li>
+            <li><strong>Kaito Arashi (#1) · Guardameta:</strong> Técnica <em>Muralla de Nube</em> (control sereno y resistencia en partido estratégico).</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200">
+          <h3 class="font-ghibli font-bold text-base text-sky-950 mb-1">♟️ 3. Partido Estratégico y 🍃 Pases y Espíritus</h3>
+          <p class="text-xs sm:text-sm">
+            En <strong>Partido Estratégico</strong> gestiona tu Energía Táctica (⚡) por turnos para avanzar de zona, abrir huecos y disparar a gol. En <strong>Pases y Espíritus</strong> enlaza postas de pase sin tocar los espíritus oscuros para multiplicar tu combo.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-amber-50/70 border-t border-emerald-900/10 flex justify-end">
+        <button id="btn-rules-ok" type="button" class="ghibli-btn btn-meadow px-5 py-2 text-sm">
+          ¡A jugar UNITED 34!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT COMPLETO: INTRO, PERSONAJES, AUDIO, PUNTERÍA, ESTRATEGIA
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         1. PLANTILLA ORIGINAL DE PERSONAJES DE ANIME PARA UNITED 34
+         --------------------------------------------------------------------- */
+      const CHARACTERS = [
+        {
+          id: 'renji-34',
+          name: 'Renji Kaze',
+          number: 34,
+          role: 'Delantero',
+          skillName: 'Viento de Pradera',
+          badgeColor: '#f59e0b',
+          hairColor: '#273852',
+          eyeColor: '#22c55e',
+          kitColor: '#2563eb',
+          accentColor: '#fbbf24',
+          stats: { shot: 94, control: 86, auraGain: 28 },
+          bio: 'Dorsal #34 de UNITED 34. Lee las corrientes de aire sobre el césped para clavar el balón en la escuadra.'
+        },
+        {
+          id: 'sora-10',
+          name: 'Sora Hoshi',
+          number: 10,
+          role: 'Mediapunta',
+          skillName: 'Cometa de Cielo',
+          badgeColor: '#0ea5e9',
+          hairColor: '#312e81',
+          eyeColor: '#38bdf8',
+          kitColor: '#0284c7',
+          accentColor: '#7dd3fc',
+          stats: { shot: 88, control: 92, auraGain: 38 },
+          bio: 'Creadora de juego con efecto luminoso. Carga el Aura técnica con rapidez en cada pase y tiro.'
+        },
+        {
+          id: 'haru-7',
+          name: 'Haru Mori',
+          number: 7,
+          role: 'Carrilero',
+          skillName: 'Raíz Esmeralda',
+          badgeColor: '#16a34a',
+          hairColor: '#1e3a29',
+          eyeColor: '#4ade80',
+          kitColor: '#15803d',
+          accentColor: '#86efac',
+          stats: { shot: 85, control: 90, auraGain: 32 },
+          bio: 'Incansable por la banda de la pradera. Domina las transiciones tácticas y el equilibrio bajo la brisa.'
+        },
+        {
+          id: 'kaito-1',
+          name: 'Kaito Arashi',
+          number: 1,
+          role: 'Guardameta',
+          skillName: 'Muralla de Nube',
+          badgeColor: '#7c3aed',
+          hairColor: '#3b284d',
+          eyeColor: '#c084fc',
+          kitColor: '#6d28d9',
+          accentColor: '#ddd6fe',
+          stats: { shot: 82, control: 95, auraGain: 34 },
+          bio: 'Sereno bajo el cielo nublado. Aporta temple defensivo y lectura estratégica en los momentos decisivos.'
+        }
+      ];
+
+      function renderCharacterPortraitSVG(char, sizeClass = 'w-14 h-14') {
+        return `
+          <svg viewBox="0 0 80 80" class="${sizeClass} shrink-0 rounded-2xl bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 border-2 border-white shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="38" r="24" fill="rgba(255,255,255,0.55)"/>
+            <!-- Camiseta / cuello -->
+            <path d="M18 76C20 60 29 54 40 54C51 54 60 60 62 76" fill="${char.kitColor}" stroke="#1b3128" stroke-width="2.4"/>
+            <path d="M33 54L40 62L47 54" fill="#fffdf7" stroke="#1b3128" stroke-width="2"/>
+            <!-- Rostro anime Ghibli -->
+            <path d="M26 30C26 20 54 20 54 30C54 43 47 50 40 50C33 50 26 43 26 30Z" fill="#fde3c8" stroke="#1b3128" stroke-width="2.2"/>
+            <!-- Ojos -->
+            <ellipse cx="34" cy="34" rx="3.2" ry="4.2" fill="${char.eyeColor}"/>
+            <circle cx="33" cy="32.6" r="1.3" fill="#ffffff"/>
+            <ellipse cx="46" cy="34" rx="3.2" ry="4.2" fill="${char.eyeColor}"/>
+            <circle cx="45" cy="32.6" r="1.3" fill="#ffffff"/>
+            <!-- Sonrisa -->
+            <path d="M36.5 42.5C38.5 44.5 41.5 44.5 43.5 42.5" stroke="#1b3128" stroke-width="2" stroke-linecap="round"/>
+            <!-- Cabello estilizado -->
+            <path d="M23 31C22 16 32 10 42 10C53 10 59 18 57 31C54 24 49 21 45 26C42 21 38 21 35 27C31 22 26 24 23 31Z" fill="${char.hairColor}" stroke="#1b3128" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Dorsal -->
+            <rect x="52" y="58" width="22" height="16" rx="7" fill="${char.badgeColor}" stroke="#1b3128" stroke-width="1.8"/>
+            <text x="63" y="69" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900" font-family="sans-serif">#${char.number}</text>
+          </svg>
+        `;
+      }
+
+      /* ---------------------------------------------------------------------
+         2. SINTETIZADOR DE SONIDO WEB AUDIO API
+         --------------------------------------------------------------------- */
+      const SoundEngine = {
+        enabled: true,
+        ctx: null,
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              try {
+                this.ctx = new AudioCtx();
+              } catch (_) {
+                return null;
+              }
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        playTone(freq, endFreq, duration, type = 'sine', gainPeak = 0.14, delay = 0) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+            }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {}
+        },
+
+        bootChime() {
+          this.playTone(392.0, 523.25, 0.35, 'sine', 0.12, 0);
+          this.playTone(523.25, 783.99, 0.45, 'triangle', 0.12, 0.18);
+        },
+
+        kick(special = false) {
+          if (special) {
+            this.playTone(260, 95, 0.25, 'sawtooth', 0.14, 0);
+            this.playTone(660, 1180, 0.24, 'triangle', 0.14, 0.04);
+          } else {
+            this.playTone(190, 62, 0.16, 'triangle', 0.2);
+          }
+        },
+
+        hitTarget(bullseye = false) {
+          if (bullseye) {
+            this.playTone(587.33, 880, 0.18, 'sine', 0.16, 0);
+            this.playTone(880, 1174.66, 0.22, 'triangle', 0.14, 0.09);
+          } else {
+            this.playTone(523.25, 659.25, 0.16, 'sine', 0.14, 0);
+          }
+        },
+
+        missOrBlock() {
+          this.playTone(220, 115, 0.22, 'sawtooth', 0.09, 0);
+        },
+
+        whistleOrGoal() {
+          this.playTone(523.25, null, 0.12, 'triangle', 0.13, 0);
+          this.playTone(659.25, null, 0.12, 'triangle', 0.13, 0.11);
+          this.playTone(783.99, 1046.5, 0.28, 'sine', 0.16, 0.22);
+        },
+
+        victoryFanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => {
+            this.playTone(n, null, 0.2, 'triangle', 0.15, idx * 0.11);
+          });
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+         3. ESTADO GLOBAL, INTRODUCCIÓN DE CONSOLA, PERSONAJES Y UI
+         --------------------------------------------------------------------- */
+      const AppState = {
+        activeMode: 'aim',
+        selectedCharId: 'renji-34',
+        toastTimer: null,
+        introTimers: [],
+
+        getCharacter() {
+          return CHARACTERS.find((c) => c.id === this.selectedCharId) || CHARACTERS[0];
+        },
+
+        init() {
+          this.renderIntroCast();
+          this.renderRoster();
+          this.bindIntro();
+          this.bindUI();
+          this.startIntroSequence();
+        },
+
+        renderIntroCast() {
+          const box = document.getElementById('intro-cast-preview');
+          box.innerHTML = CHARACTERS.map((c) => `
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-2.5 flex items-center gap-2.5">
+              ${renderCharacterPortraitSVG(c, 'w-11 h-11')}
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-amber-200 truncate">${c.name}</div>
+                <div class="text-[10px] text-sky-100/80 font-semibold truncate">#${c.number} · ${c.role}</div>
+              </div>
+            </div>
+          `).join('');
+        },
+
+        clearIntroTimers() {
+          this.introTimers.forEach((id) => clearTimeout(id));
+          this.introTimers = [];
+        },
+
+        startIntroSequence() {
+          this.clearIntroTimers();
+          const screen = document.getElementById('intro-boot-screen');
+          const tag = document.getElementById('intro-stage-label');
+          const title = document.getElementById('intro-main-title');
+          const sub = document.getElementById('intro-subtitle');
+
+          screen.classList.remove('hidden');
+          tag.textContent = 'CONSOLA PRADERA PRESENTA';
+          title.textContent = 'UNITED 34';
+          sub.textContent = 'Donde el viento de la colina encuentra el disparo de un delantero con el dorsal #34.';
+          SoundEngine.bootChime();
+
+          this.introTimers.push(
+            setTimeout(() => {
+              tag.textContent = 'ANIME DEPORTIVO · ESTÉTICA DE PRADERA';
+              sub.textContent = 'Domina la brisa, apunta a las dianas doradas y desata técnicas especiales en iPad.';
+            }, 1900)
+          );
+
+          this.introTimers.push(
+            setTimeout(() => {
+              tag.textContent = 'PLANTILLA OFICIAL · RENJI KAZE & COMPAÑÍA';
+              sub.textContent = 'Elige tu protagonista de anime y gana por puntería o estrategia táctica.';
+            }, 3800)
+          );
+        },
+
+        closeIntro() {
+          this.clearIntroTimers();
+          document.getElementById('intro-boot-screen').classList.add('hidden');
+          requestAnimationFrame(() => {
+            AimGame.resize();
+            TacticsGame.resize();
+            ChainGame.resize();
+          });
+        },
+
+        bindIntro() {
+          document.getElementById('btn-skip-intro').addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            this.closeIntro();
+          });
+          document.getElementById('btn-enter-menu').addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            this.closeIntro();
+          });
+          document.getElementById('btn-replay-intro').addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            this.startIntroSequence();
+          });
+          document.getElementById('btn-show-intro-again').addEventListener('click', () => {
+            this.startIntroSequence();
+          });
+        },
+
+        renderRoster() {
+          const grid = document.getElementById('roster-grid');
+          grid.innerHTML = CHARACTERS.map((c) => {
+            const selected = c.id === this.selectedCharId;
+            return `
+              <button type="button" data-char-id="${c.id}" class="char-card ghibli-card p-3 text-left flex items-center gap-3 ${selected ? 'selected' : ''}">
+                ${renderCharacterPortraitSVG(c, 'w-14 h-14')}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-ghibli font-extrabold text-sm text-emerald-950 truncate">${c.name}</span>
+                    <span class="text-xs font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">#${c.number}</span>
+                  </div>
+                  <div class="text-[11px] font-bold text-emerald-800/80">${c.role} · <span class="text-sky-800">${c.skillName}</span></div>
+                  <div class="mt-1.5 flex items-center gap-2 text-[10px] font-extrabold text-emerald-950/80">
+                    <span>🎯 ${c.stats.shot}</span>
+                    <span>🌀 ${c.stats.control}</span>
+                    <span>⚡ +${c.stats.auraGain}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('.char-card').forEach((card) => {
+            card.addEventListener('click', () => {
+              const id = card.getAttribute('data-char-id');
+              this.selectCharacter(id);
+            });
+          });
+
+          const active = this.getCharacter();
+          document.getElementById('header-active-hero').textContent = `${active.name} (#${active.number})`;
+          document.getElementById('header-active-skill').textContent = active.skillName;
+        },
+
+        selectCharacter(id) {
+          this.selectedCharId = id;
+          this.renderRoster();
+          const char = this.getCharacter();
+          SoundEngine.hitTarget(false);
+          this.showToast(`⭐ ${char.name} (#${char.number}) listo con "${char.skillName}"`);
+        },
+
+        bindUI() {
+          document.querySelectorAll('.mode-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              this.switchMode(btn.getAttribute('data-mode'));
+            });
+          });
+
+          const modal = document.getElementById('rules-modal');
+          const openModal = () => modal.classList.remove('hidden');
+          const closeModal = () => modal.classList.add('hidden');
+
+          document.getElementById('btn-toggle-guide').addEventListener('click', openModal);
+          document.getElementById('btn-open-full-rules').addEventListener('click', openModal);
+          document.getElementById('btn-footer-guide').addEventListener('click', openModal);
+          document.getElementById('btn-close-rules').addEventListener('click', closeModal);
+          document.getElementById('btn-rules-ok').addEventListener('click', closeModal);
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+
+          document.getElementById('btn-dismiss-banner').addEventListener('click', () => {
+            document.getElementById('intro-guide-banner').classList.add('hidden');
+          });
+
+          const soundBtn = document.getElementById('btn-sound');
+          soundBtn.addEventListener('click', () => {
+            SoundEngine.enabled = !SoundEngine.enabled;
+            document.getElementById('sound-icon').textContent = SoundEngine.enabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = SoundEngine.enabled ? 'Sonido' : 'Silencio';
+            this.showToast(SoundEngine.enabled ? 'Sonido activado' : 'Sonido silenciado');
+          });
+
+          document.getElementById('btn-close-toast').addEventListener('click', () => {
+            document.getElementById('feedback-toast').classList.add('hidden');
+          });
+        },
+
+        showToast(message) {
+          const toast = document.getElementById('feedback-toast');
+          document.getElementById('feedback-toast-text').textContent = message;
+          toast.classList.remove('hidden');
+          clearTimeout(this.toastTimer);
+          this.toastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 3500);
+        },
+
+        switchMode(mode) {
+          this.activeMode = mode;
+          document.querySelectorAll('.mode-tab').forEach((tab) => {
+            const isSelected = tab.getAttribute('data-mode') === mode;
+            tab.classList.remove('btn-sun', 'btn-cream');
+            tab.classList.add(isSelected ? 'btn-sun' : 'btn-cream');
+          });
+
+          document.getElementById('panel-aim').classList.toggle('hidden', mode !== 'aim');
+          document.getElementById('panel-tactics').classList.toggle('hidden', mode !== 'tactics');
+          document.getElementById('panel-chain').classList.toggle('hidden', mode !== 'chain');
+
+          requestAnimationFrame(() => {
+            if (mode === 'aim') AimGame.resize();
+            if (mode === 'tactics') TacticsGame.resize();
+            if (mode === 'chain') ChainGame.resize();
+          });
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+         4. MODO 1: PUNTERÍA UNITED 34 (GANAR POR PUNTERÍA + TIRO ESPECIAL)
+         --------------------------------------------------------------------- */
+      const AimGame = {
+        canvas: null,
+        ctx: null,
+        width: 800,
+        height: 460,
+        dpr: 1,
+
+        level: 1,
+        score: 0,
+        goal: 180,
+        shotsLeft: 7,
+        maxShots: 7,
+        streak: 1.0,
+        aura: 0,
+        specialArmed: false,
+        bestScore: 0,
+        windX: 0,
+
+        ball: { x: 400, y: 390, vx: 0, vy: 0, radius: 16, moving: false, specialActive: false },
+        aiming: false,
+        pointerStart: null,
+        pointerCurrent: null,
+        launchVx: 0,
+        launchVy: 0,
+        hasAimVector: false,
+
+        keeper: { x: 400, y: 122, w: 58, h: 18, speed: 1.8, dir: 1 },
+        targets: [],
+        spirits: [],
+        particles: [],
+        roundOver: false,
+
+        init() {
+          this.canvas = document.getElementById('canvas-aim');
+          this.ctx = this.canvas.getContext('2d');
+          try {
+            const saved = localStorage.getItem('united34_aim_best');
+            if (saved) this.bestScore = parseInt(saved, 10) || 0;
+          } catch (_) {}
+
+          this.bindEvents();
+          this.setupRound(1, false);
+          this.resize();
+        },
+
+        resize() {
+          if (!this.canvas) return;
+          const rect = this.canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.width = rect.width;
+          this.height = rect.height;
+          this.canvas.width = Math.round(this.width * this.dpr);
+          this.canvas.height = Math.round(this.height * this.dpr);
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+          if (!this.ball.moving) {
+            this.resetBallPosition();
+          }
+          this.layoutScene();
+        },
+
+        resetBallPosition() {
+          this.ball.x = this.width * 0.5;
+          this.ball.y = Math.min(this.height - 54, this.height * 0.84);
+          this.ball.vx = 0;
+          this.ball.vy = 0;
+          this.ball.moving = false;
+          this.ball.specialActive = false;
+          this.hasAimVector = false;
+        },
+
+        layoutScene() {
+          this.keeper.y = this.height * 0.14 + 34;
+          this.keeper.x = Math.min(Math.max(this.keeper.x, this.width * 0.25), this.width * 0.75);
+        },
+
+        randomizeWind() {
+          const raw = Math.random() * 1.6 - 0.8;
+          this.windX = Math.abs(raw) < 0.14 ? 0 : Number(raw.toFixed(2));
+          this.updateHUD();
+        },
+
+        setupRound(levelNum = 1, keepScore = false) {
+          this.level = levelNum;
+          if (!keepScore) this.score = 0;
+          this.goal = 180 + (this.level - 1) * 75;
+          this.maxShots = 7;
+          this.shotsLeft = this.maxShots;
+          this.streak = 1.0;
+          this.aura = 0;
+          this.specialArmed = false;
+          this.roundOver = false;
+          this.particles = [];
+          document.getElementById('aim-end-overlay').classList.add('hidden');
+
+          this.randomizeWind();
+          this.resetBallPosition();
+
+          const w = this.width || 800;
+          const h = this.height || 460;
+          const topBand = h * 0.16;
+
+          this.targets = [
+            { id: 'left-top', x: w * 0.23, baseX: w * 0.23, y: topBand + 26, r: 25, points: 55, amp: w * 0.03, speed: 0.015, phase: 0, label: '+55' },
+            { id: 'center-high', x: w * 0.5, baseX: w * 0.5, y: topBand + 14, r: 22, points: 75, amp: w * 0.085, speed: 0.022 + this.level * 0.003, phase: 1.5, label: '+75' },
+            { id: 'right-top', x: w * 0.77, baseX: w * 0.77, y: topBand + 26, r: 25, points: 55, amp: w * 0.03, speed: 0.015, phase: 3.1, label: '+55' },
+            { id: 'mid-bonus', x: w * 0.36, baseX: w * 0.36, y: h * 0.43, r: 20, points: 40, amp: w * 0.06, speed: 0.018, phase: 0.7, label: '+40' }
+          ];
+
+          this.spirits = [
+            { x: w * 0.64, baseX: w * 0.64, y: h * 0.45, r: 17, amp: w * 0.07, speed: 0.02, phase: 2.1 }
+          ];
+
+          this.keeper.speed = 1.6 + this.level * 0.32;
+          this.updateHUD();
+        },
+
+        updateHUD() {
+          document.getElementById('aim-score').textContent = this.score;
+          document.getElementById('aim-goal').textContent = this.goal;
+          document.getElementById('aim-shots').textContent = this.shotsLeft;
+          document.getElementById('aim-streak').textContent = `x${this.streak.toFixed(1)}`;
+          document.getElementById('aim-aura').textContent = `${this.aura} / 100 ⚡`;
+
+          const specialBtn = document.getElementById('aim-special-btn');
+          specialBtn.disabled = this.aura < 100 || this.ball.moving || this.roundOver;
+          specialBtn.textContent = this.specialArmed
+            ? `🔥 ${AppState.getCharacter().skillName.toUpperCase()} ARMADO`
+            : `⚡ Tiro Especial (${this.aura}/100)`;
+
+          const windEl = document.getElementById('aim-wind');
+          if (Math.abs(this.windX) < 0.08) {
+            windEl.textContent = '🍃 Calma (0.0)';
+          } else if (this.windX > 0) {
+            windEl.textContent = `🌬️ Este → (+${this.windX.toFixed(2)})`;
+          } else {
+            windEl.textContent = `← 🌬️ Oeste (${this.windX.toFixed(2)})`;
+          }
+
+          const pct = Math.min(100, Math.round((this.score / Math.max(1, this.goal)) * 100));
+          document.getElementById('aim-progress-pct').textContent = `${pct}%`;
+          document.getElementById('aim-progress-bar').style.width = `${pct}%`;
+        },
+
+        triggerImpactShake() {
+          const box = document.getElementById('aim-shake-box');
+          box.classList.remove('impact-shake');
+          void box.offsetWidth;
+          box.classList.add('impact-shake');
+        },
+
+        getCanvasPoint(clientX, clientY) {
+          const rect = this.canvas.getBoundingClientRect();
+          return { x: clientX - rect.left, y: clientY - rect.top };
+        },
+
+        computeLaunchFromDrag(startPt, currentPt) {
+          const dx = startPt.x - currentPt.x;
+          const dy = startPt.y - currentPt.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 10) return { valid: false, vx: 0, vy: 0 };
+
+          let dirX = dx;
+          let dirY = dy;
+          if (dy < 0 && Math.abs(dy) > Math.abs(dx) * 0.5) {
+            dirX = currentPt.x - startPt.x;
+            dirY = currentPt.y - startPt.y;
+          }
+          if (dirY > -20) {
+            dirY = -Math.max(55, Math.abs(dirX) * 0.75);
+          }
+
+          const len = Math.hypot(dirX, dirY) || 1;
+          const char = AppState.getCharacter();
+          const charBoost = 0.92 + (char.stats.shot / 100) * 0.22;
+          const specialBoost = this.specialArmed ? 1.28 : 1.0;
+          const power = Math.min(1, dist / 150);
+          const speed = (7.5 + power * 9.5) * charBoost * specialBoost;
+
+          return { valid: true, vx: (dirX / len) * speed, vy: (dirY / len) * speed };
+        },
+
+        bindEvents() {
+          const startAim = (cx, cy) => {
+            if (this.roundOver || this.ball.moving || this.shotsLeft <= 0) return;
+            SoundEngine.ensureContext();
+            this.aiming = true;
+            this.pointerStart = { x: this.ball.x, y: this.ball.y };
+            this.pointerCurrent = this.getCanvasPoint(cx, cy);
+            this.evaluateAimPreview();
+          };
+
+          const moveAim = (cx, cy) => {
+            if (!this.aiming) return;
+            this.pointerCurrent = this.getCanvasPoint(cx, cy);
+            this.evaluateAimPreview();
+          };
+
+          const endAim = () => {
+            if (!this.aiming) return;
+            this.aiming = false;
+            if (this.hasAimVector && !this.ball.moving && this.shotsLeft > 0) {
+              this.shootBall();
+            }
+          };
+
+          this.canvas.addEventListener('mousedown', (e) => {
+            if (e.button === 0) startAim(e.clientX, e.clientY);
+          });
+          window.addEventListener('mousemove', (e) => {
+            if (this.aiming) moveAim(e.clientX, e.clientY);
+          });
+          window.addEventListener('mouseup', () => {
+            if (this.aiming) endAim();
+          });
+
+          this.canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+              e.preventDefault();
+              startAim(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: false });
+
+          this.canvas.addEventListener('touchmove', (e) => {
+            if (this.aiming && e.touches.length > 0) {
+              e.preventDefault();
+              moveAim(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: false });
+
+          this.canvas.addEventListener('touchend', (e) => {
+            if (this.aiming) {
+              e.preventDefault();
+              endAim();
+            }
+          }, { passive: false });
+
+          document.getElementById('aim-special-btn').addEventListener('click', () => {
+            if (this.aura < 100 || this.ball.moving || this.roundOver) return;
+            this.specialArmed = !this.specialArmed;
+            const char = AppState.getCharacter();
+            if (this.specialArmed) {
+              UI.showToast(`🔥 ¡${char.skillName} preparado! Apunta y dispara.`);
+            }
+            this.updateHUD();
+          });
+
+          document.getElementById('aim-new-wind-btn').addEventListener('click', () => {
+            if (this.ball.moving) return;
+            this.randomizeWind();
+            UI.showToast('La brisa de la colina ha cambiado');
+          });
+
+          document.getElementById('aim-restart-btn').addEventListener('click', () => {
+            this.setupRound(this.level, false);
+            UI.showToast('Ronda reiniciada en UNITED 34');
+          });
+
+          document.getElementById('aim-replay-btn').addEventListener('click', () => {
+            this.setupRound(this.level, false);
+          });
+
+          document.getElementById('aim-next-level-btn').addEventListener('click', () => {
+            this.setupRound(this.level + 1, false);
+            UI.showToast(`¡Nivel ${this.level}! Nueva meta: ${this.goal} puntos`);
+          });
+        },
+
+        evaluateAimPreview() {
+          if (!this.pointerStart || !this.pointerCurrent) {
+            this.hasAimVector = false;
+            return;
+          }
+          const res = this.computeLaunchFromDrag(this.pointerStart, this.pointerCurrent);
+          this.hasAimVector = res.valid;
+          this.launchVx = res.vx;
+          this.launchVy = res.vy;
+        },
+
+        shootBall() {
+          const wasSpecial = this.specialArmed;
+          if (wasSpecial) {
+            this.aura = 0;
+            this.specialArmed = false;
+            this.triggerImpactShake();
+            UI.showToast(`⚡ ¡${AppState.getCharacter().skillName}!`);
+          }
+          this.ball.vx = this.launchVx;
+          this.ball.vy = this.launchVy;
+          this.ball.moving = true;
+          this.ball.specialActive = wasSpecial;
+          this.hasAimVector = false;
+          this.shotsLeft = Math.max(0, this.shotsLeft - 1);
+          this.updateHUD();
+          SoundEngine.kick(wasSpecial);
+        },
+
+        spawnParticles(x, y, color, count = 16) {
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const spd = 1.5 + Math.random() * 3.4;
+            this.particles.push({
+              x, y,
+              vx: Math.cos(angle) * spd,
+              vy: Math.sin(angle) * spd,
+              life: 1,
+              color,
+              r: 3 + Math.random() * 4
+            });
+          }
+        },
+
+        finishShot(hitSomething) {
+          this.ball.moving = false;
+          this.ball.specialActive = false;
+          if (!hitSomething) {
+            this.streak = 1.0;
+          }
+          this.updateHUD();
+
+          if (this.shotsLeft <= 0) {
+            this.concludeRound(this.score >= this.goal);
+            return;
+          }
+
+          this.resetBallPosition();
+          if (Math.random() < 0.65) {
+            this.randomizeWind();
+          }
+        },
+
+        concludeRound(isVictory) {
+          this.roundOver = true;
+          if (this.score > this.bestScore) {
+            this.bestScore = this.score;
+            try {
+              localStorage.setItem('united34_aim_best', String(this.bestScore));
+            } catch (_) {}
+          }
+
+          const overlay = document.getElementById('aim-end-overlay');
+          document.getElementById('aim-final-score').textContent = `${this.score} / ${this.goal}`;
+          document.getElementById('aim-best-score').textContent = this.bestScore;
+
+          if (isVictory) {
+            document.getElementById('aim-end-badge').textContent = '✨ ¡Victoria por Puntería!';
+            document.getElementById('aim-end-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900';
+            document.getElementById('aim-end-title').textContent = '¡Victoria de UNITED 34!';
+            document.getElementById('aim-end-desc').textContent = `${AppState.getCharacter().name} superó la meta de ${this.goal} puntos con gran puntería.`;
+            SoundEngine.victoryFanfare();
+          } else {
+            document.getElementById('aim-end-badge').textContent = '🍃 Ronda finalizada';
+            document.getElementById('aim-end-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900';
+            document.getElementById('aim-end-title').textContent = 'Ronda completada';
+            document.getElementById('aim-end-desc').textContent = `Sumaste ${this.score} de ${this.goal} puntos. Apunta a las dianas doradas o carga tu Tiro Especial para ganar.`;
+            SoundEngine.missOrBlock();
+          }
+
+          overlay.classList.remove('hidden');
+        },
+
+        update() {
+          const w = this.width || 800;
+          const h = this.height || 460;
+          const goalLeft = w * 0.18;
+          const goalRight = w * 0.82;
+          const char = AppState.getCharacter();
+
+          this.keeper.x += this.keeper.speed * this.keeper.dir;
+          if (this.keeper.x - this.keeper.w * 0.5 < goalLeft + 8) {
+            this.keeper.x = goalLeft + 8 + this.keeper.w * 0.5;
+            this.keeper.dir = 1;
+          } else if (this.keeper.x + this.keeper.w * 0.5 > goalRight - 8) {
+            this.keeper.x = goalRight - 8 - this.keeper.w * 0.5;
+            this.keeper.dir = -1;
+          }
+
+          const tNow = performance.now() * 0.001;
+          for (const tgt of this.targets) {
+            tgt.x = tgt.baseX + Math.sin(tNow * (tgt.speed * 60) + tgt.phase) * tgt.amp;
+          }
+          for (const sp of this.spirits) {
+            sp.x = sp.baseX + Math.cos(tNow * (sp.speed * 60) + sp.phase) * sp.amp;
+          }
+
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.028;
+            if (p.life <= 0) this.particles.splice(i, 1);
+          }
+
+          if (this.ball.moving) {
+            const windFactor = this.ball.specialActive ? 0.025 : 0.055;
+            this.ball.vx += this.windX * windFactor;
+            this.ball.vx *= 0.993;
+            this.ball.vy *= 0.993;
+            this.ball.x += this.ball.vx;
+            this.ball.y += this.ball.vy;
+
+            if (this.ball.x - this.ball.radius < 14) {
+              this.ball.x = 14 + this.ball.radius;
+              this.ball.vx = Math.abs(this.ball.vx) * 0.75;
+            } else if (this.ball.x + this.ball.radius > w - 14) {
+              this.ball.x = w - 14 - this.ball.radius;
+              this.ball.vx = -Math.abs(this.ball.vx) * 0.75;
+            }
+
+            for (const tgt of this.targets) {
+              const dist = Math.hypot(this.ball.x - tgt.x, this.ball.y - tgt.y);
+              if (dist <= this.ball.radius + tgt.r) {
+                const isBullseye = dist <= tgt.r * 0.48;
+                const bonusMult = (isBullseye ? 1.5 : 1.0) * (this.ball.specialActive ? 1.35 : 1.0);
+                const earned = Math.round(tgt.points * this.streak * bonusMult);
+                this.score += earned;
+                this.streak = Math.min(2.5, Number((this.streak + 0.2).toFixed(1)));
+                this.aura = Math.min(100, this.aura + char.stats.auraGain + (isBullseye ? 15 : 0));
+                this.spawnParticles(tgt.x, tgt.y, isBullseye ? '#fbbf24' : '#4ade80', 18);
+                this.triggerImpactShake();
+                SoundEngine.hitTarget(isBullseye);
+                UI.showToast(
+                  isBullseye
+                    ? `🎯 ¡Centro de diana! +${earned} pts · Aura ${this.aura}/100`
+                    : `✨ ¡Diana acertada! +${earned} pts · Aura ${this.aura}/100`
+                );
+                this.finishShot(true);
+                return;
+              }
+            }
+
+            // El Tiro Especial atraviesa al portero con gran potencia
+            if (!this.ball.specialActive) {
+              const kxLeft = this.keeper.x - this.keeper.w * 0.5;
+              const kxRight = this.keeper.x + this.keeper.w * 0.5;
+              const kyTop = this.keeper.y - this.keeper.h * 0.5;
+              const kyBottom = this.keeper.y + this.keeper.h * 0.5;
+              if (
+                this.ball.x + this.ball.radius > kxLeft &&
+                this.ball.x - this.ball.radius < kxRight &&
+                this.ball.y + this.ball.radius > kyTop &&
+                this.ball.y - this.ball.radius < kyBottom
+              ) {
+                this.aura = Math.min(100, this.aura + Math.round(char.stats.auraGain * 0.5));
+                this.spawnParticles(this.ball.x, this.ball.y, '#38bdf8', 12);
+                SoundEngine.missOrBlock();
+                UI.showToast('🧤 El portero despejó el tiro (+Aura ganada).');
+                this.finishShot(false);
+                return;
+              }
+            }
+
+            for (const sp of this.spirits) {
+              const dSp = Math.hypot(this.ball.x - sp.x, this.ball.y - sp.y);
+              if (dSp <= this.ball.radius + sp.r) {
+                this.spawnParticles(sp.x, sp.y, '#c084fc', 12);
+                SoundEngine.missOrBlock();
+                UI.showToast('👻 Un espíritu de la pradera desvió el balón.');
+                this.finishShot(false);
+                return;
+              }
+            }
+
+            if (this.ball.y - this.ball.radius < 18 || Math.hypot(this.ball.vx, this.ball.vy) < 0.7) {
+              const inGoalWidth = this.ball.x > goalLeft + 12 && this.ball.x < goalRight - 12;
+              const inGoalHeight = this.ball.y < h * 0.25;
+              if (inGoalWidth && inGoalHeight) {
+                const goalPts = Math.round(25 * this.streak);
+                this.score += goalPts;
+                this.aura = Math.min(100, this.aura + char.stats.auraGain);
+                this.spawnParticles(this.ball.x, this.ball.y, '#fde047', 14);
+                SoundEngine.hitTarget(false);
+                UI.showToast(`⚽ ¡Gol a portería! +${goalPts} pts`);
+                this.finishShot(true);
+              } else {
+                UI.showToast('🍃 Tiro fuera de diana.');
+                this.finishShot(false);
+              }
+            }
+          }
+        },
+
+        drawTrajectoryPreview() {
+          if (!this.hasAimVector || this.ball.moving) return;
+          const ctx = this.ctx;
+          let simX = this.ball.x;
+          let simY = this.ball.y;
+          let simVx = this.launchVx;
+          let simVy = this.launchVy;
+          const windFactor = this.specialArmed ? 0.025 : 0.055;
+
+          ctx.save();
+          for (let step = 1; step <= 34; step++) {
+            simVx += this.windX * windFactor;
+            simVx *= 0.993;
+            simVy *= 0.993;
+            simX += simVx;
+            simY += simVy;
+
+            if (step % 2 === 0) {
+              const alpha = Math.max(0.14, 1 - step / 36);
+              ctx.fillStyle = this.specialArmed ? `rgba(250, 204, 21, ${alpha})` : `rgba(255, 250, 220, ${alpha})`;
+              ctx.strokeStyle = `rgba(27, 49, 40, ${alpha * 0.65})`;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(simX, simY, Math.max(3, 6.5 - step * 0.12), 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        },
+
+        draw() {
+          const ctx = this.ctx;
+          const w = this.width;
+          const h = this.height;
+          if (!ctx || w <= 0 || h <= 0) return;
+
+          const stripes = 8;
+          const stripeH = h / stripes;
+          for (let i = 0; i < stripes; i++) {
+            ctx.fillStyle = i % 2 === 0 ? '#7ec852' : '#70bc46';
+            ctx.fillRect(0, i * stripeH, w, stripeH + 1);
+          }
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 252, 240, 0.72)';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(14, 14, w - 28, h - 28);
+
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.58, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const goalW = w * 0.64;
+          const goalX = (w - goalW) * 0.5;
+          const goalY = h * 0.12;
+          const goalH = h * 0.16;
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.fillRect(goalX, goalY, goalW, goalH);
+          ctx.strokeStyle = '#fffdf7';
+          ctx.lineWidth = 3.5;
+          ctx.strokeRect(goalX, goalY, goalW, goalH);
+          ctx.restore();
+
+          for (const tgt of this.targets) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(20, 50, 25, 0.22)';
+            ctx.beginPath();
+            ctx.arc(tgt.x, tgt.y + 5, tgt.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fff9e6';
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(tgt.x, tgt.y, tgt.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(tgt.x, tgt.y, tgt.r * 0.48, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1b3128';
+            ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tgt.label, tgt.x, tgt.y + tgt.r + 12);
+            ctx.restore();
+          }
+
+          for (const sp of this.spirits) {
+            ctx.save();
+            ctx.fillStyle = '#3b2f54';
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(sp.x - 5, sp.y - 2, 3.2, 0, Math.PI * 2);
+            ctx.arc(sp.x + 5, sp.y - 2, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.fillStyle = '#38bdf8';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(this.keeper.x - this.keeper.w * 0.5, this.keeper.y - this.keeper.h * 0.5, this.keeper.w, this.keeper.h, 9);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          this.drawTrajectoryPreview();
+
+          for (const p of this.particles) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Aura alrededor del balón si está cargada o activa
+          if (this.specialArmed || this.ball.specialActive || this.aura >= 100) {
+            ctx.save();
+            ctx.strokeStyle = this.specialArmed || this.ball.specialActive ? '#f59e0b' : 'rgba(168, 85, 247, 0.75)';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(this.ball.x, this.ball.y, this.ball.radius + 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(18, 42, 22, 0.28)';
+          ctx.beginPath();
+          ctx.ellipse(this.ball.x, this.ball.y + this.ball.radius * 0.78, this.ball.radius * 0.95, this.ball.radius * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fffdf7';
+          ctx.strokeStyle = '#1b3128';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(this.ball.x, this.ball.y, this.ball.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#1b3128';
+          ctx.beginPath();
+          ctx.arc(this.ball.x, this.ball.y, this.ball.radius * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+         5. MODO 2: PARTIDO ESTRATÉGICO (POR TURNOS)
+         --------------------------------------------------------------------- */
+      const TacticsGame = {
+        canvas: null,
+        ctx: null,
+        width: 640,
+        height: 360,
+        dpr: 1,
+
+        zones: ['Defensa Pradera', 'Centro del Campo', 'Área Rival'],
+        zoneIndex: 1,
+        passBuff: false,
+        goalsPlayer: 0,
+        goalsRival: 0,
+        turn: 1,
+        maxTurns: 8,
+        energy: 4,
+        maxEnergy: 5,
+        gameOver: false,
+
+        init() {
+          this.canvas = document.getElementById('canvas-tactics');
+          this.ctx = this.canvas.getContext('2d');
+          this.bindEvents();
+          this.resetMatch(false);
+          this.resize();
+        },
+
+        resize() {
+          if (!this.canvas) return;
+          const rect = this.canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.width = rect.width;
+          this.height = rect.height;
+          this.canvas.width = Math.round(this.width * this.dpr);
+          this.canvas.height = Math.round(this.height * this.dpr);
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        },
+
+        logMessage(title, text) {
+          const logEl = document.getElementById('tac-log');
+          const item = document.createElement('div');
+          item.className = 'p-2 rounded-xl bg-emerald-50/90 border border-emerald-200/80';
+          item.innerHTML = `<strong>${title}:</strong> ${text}`;
+          logEl.prepend(item);
+        },
+
+        resetMatch(announce = true) {
+          this.zoneIndex = 1;
+          this.passBuff = false;
+          this.goalsPlayer = 0;
+          this.goalsRival = 0;
+          this.turn = 1;
+          this.energy = 4;
+          this.gameOver = false;
+
+          document.getElementById('tac-log').innerHTML = `
+            <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/70">
+              <strong>Silbato inicial:</strong> Dirige a <strong>UNITED 34</strong> por las zonas del campo y marca más goles que el rival.
+            </div>
+          `;
+          this.updateHUD();
+          if (announce) UI.showToast('Nuevo partido estratégico iniciado');
+        },
+
+        updateHUD() {
+          document.getElementById('tac-goals-player').textContent = this.goalsPlayer;
+          document.getElementById('tac-goals-rival').textContent = this.goalsRival;
+          document.getElementById('tac-turn').textContent = `${Math.min(this.turn, this.maxTurns)} / ${this.maxTurns}`;
+          document.getElementById('tac-energy').textContent = `${this.energy} / ${this.maxEnergy} ⚡`;
+          document.getElementById('tac-zone-label').textContent = `Zona: ${this.zones[this.zoneIndex]}`;
+
+          const d = this.gameOver;
+          document.getElementById('tac-btn-advance').disabled = d || this.energy < 1;
+          document.getElementById('tac-btn-pass').disabled = d || this.energy < 1;
+          document.getElementById('tac-btn-shot').disabled = d || this.energy < 2;
+          document.getElementById('tac-btn-rest').disabled = d;
+        },
+
+        bindEvents() {
+          document.getElementById('tac-btn-advance').addEventListener('click', () => this.playAction('advance'));
+          document.getElementById('tac-btn-pass').addEventListener('click', () => this.playAction('pass'));
+          document.getElementById('tac-btn-shot').addEventListener('click', () => this.playAction('shot'));
+          document.getElementById('tac-btn-rest').addEventListener('click', () => this.playAction('rest'));
+          document.getElementById('tac-reset-btn').addEventListener('click', () => this.resetMatch(true));
+        },
+
+        playAction(action) {
+          if (this.gameOver) return;
+          SoundEngine.ensureContext();
+          const char = AppState.getCharacter();
+
+          if (action === 'advance') {
+            if (this.energy < 1) return;
+            this.energy -= 1;
+            const prob = 0.72 + (char.stats.control - 80) * 0.004;
+            if (Math.random() < prob) {
+              if (this.zoneIndex < 2) {
+                this.zoneIndex += 1;
+                this.logMessage(`Turno ${this.turn} · ${char.name}`, `Avanza hasta ${this.zones[this.zoneIndex]}.`);
+                SoundEngine.hitTarget(false);
+              } else {
+                this.passBuff = true;
+                this.logMessage(`Turno ${this.turn} · ${char.name}`, 'Domina el Área Rival y gana ventaja de tiro.');
+                SoundEngine.hitTarget(false);
+              }
+            } else {
+              this.zoneIndex = Math.max(0, this.zoneIndex - 1);
+              this.logMessage(`Turno ${this.turn}`, `El rival corta el avance hacia ${this.zones[this.zoneIndex]}.`);
+              SoundEngine.missOrBlock();
+            }
+          } else if (action === 'pass') {
+            if (this.energy < 1) return;
+            this.energy -= 1;
+            this.passBuff = true;
+            if (this.zoneIndex < 2 && Math.random() < 0.65) this.zoneIndex += 1;
+            this.logMessage(`Turno ${this.turn} · Pase al hueco`, `${char.name} abre espacio para el disparo.`);
+            SoundEngine.hitTarget(false);
+          } else if (action === 'shot') {
+            if (this.energy < 2) return;
+            this.energy -= 2;
+            const charBonus = (char.stats.shot - 85) * 0.004;
+            const goalProb = Math.min(0.92, 0.28 + this.zoneIndex * 0.22 + (this.passBuff ? 0.2 : 0) + charBonus);
+            this.passBuff = false;
+
+            if (Math.random() < goalProb) {
+              this.goalsPlayer += 1;
+              this.zoneIndex = 1;
+              this.logMessage(`Turno ${this.turn} · ¡GOL DE UNITED 34!`, `${char.name} ejecuta "${char.skillName}" y marca.`);
+              SoundEngine.whistleOrGoal();
+              UI.showToast(`⚽ ¡Gol de ${char.name} (#${char.number})!`);
+            } else {
+              this.logMessage(`Turno ${this.turn} · Tiro detenido`, 'El guardameta rival logra despejar.');
+              SoundEngine.missOrBlock();
+            }
+          } else if (action === 'rest') {
+            this.energy = Math.min(this.maxEnergy, this.energy + 2);
+            this.logMessage(`Turno ${this.turn} · Bloque y Respiro`, 'Recupera +2 de Energía Táctica.');
+            SoundEngine.kick();
+          }
+
+          const rivalThreat = action === 'rest' ? 0.16 : 0.32;
+          if (Math.random() < rivalThreat) {
+            this.goalsRival += 1;
+            this.logMessage('Réplica rival', 'El equipo rival anota en transición.');
+            SoundEngine.missOrBlock();
+          }
+
+          this.energy = Math.min(this.maxEnergy, this.energy + 1);
+
+          if (this.turn >= this.maxTurns) {
+            this.gameOver = true;
+            const verdict =
+              this.goalsPlayer > this.goalsRival
+                ? `¡Victoria de UNITED 34 (${this.goalsPlayer} - ${this.goalsRival})!`
+                : this.goalsPlayer === this.goalsRival
+                  ? `Empate táctico (${this.goalsPlayer} - ${this.goalsRival}).`
+                  : `Derrota (${this.goalsPlayer} - ${this.goalsRival}).`;
+            this.logMessage('Final', verdict);
+            UI.showToast(`🏁 ${verdict}`);
+            if (this.goalsPlayer > this.goalsRival) SoundEngine.victoryFanfare();
+          } else {
+            this.turn += 1;
+          }
+
+          this.updateHUD();
+        },
+
+        update() {},
+
+        draw() {
+          const ctx = this.ctx;
+          const w = this.width;
+          const h = this.height;
+          if (!ctx || w <= 0 || h <= 0) return;
+
+          const zoneW = w / 3;
+          const zoneColors = ['rgba(126, 200, 82, 0.55)', 'rgba(112, 188, 70, 0.65)', 'rgba(92, 172, 62, 0.72)'];
+          const char = AppState.getCharacter();
+
+          for (let i = 0; i < 3; i++) {
+            ctx.fillStyle = zoneColors[i];
+            ctx.fillRect(i * zoneW, 0, zoneW + 1, h);
+
+            ctx.strokeStyle = 'rgba(255, 252, 240, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(i * zoneW, 0);
+            ctx.lineTo(i * zoneW, h);
+            ctx.stroke();
+
+            ctx.fillStyle = '#1b3128';
+            ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(this.zones[i].toUpperCase(), i * zoneW + zoneW * 0.5, 24);
+          }
+
+          ctx.save();
+          ctx.strokeStyle = '#fffdf7';
+          ctx.lineWidth = 3.5;
+          ctx.strokeRect(w - 28, h * 0.34, 18, h * 0.32);
+          ctx.restore();
+
+          const ballX = this.zoneIndex * zoneW + zoneW * 0.52;
+          const ballY = h * 0.55;
+
+          ctx.fillStyle = char.kitColor;
+          ctx.beginPath();
+          ctx.arc(ballX - 24, ballY + 8, 13, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.arc(Math.min(w - 48, ballX + 36), ballY - 12, 13, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fffdf7';
+          ctx.strokeStyle = '#1b3128';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(ballX, ballY, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+         6. MODO 3: DESAFÍO DE PASES Y ESPÍRITUS
+         --------------------------------------------------------------------- */
+      const ChainGame = {
+        canvas: null,
+        ctx: null,
+        width: 800,
+        height: 440,
+        dpr: 1,
+
+        score: 0,
+        combo: 0,
+        lives: 3,
+        goal: 200,
+
+        ball: { x: 400, y: 375, vx: 0, vy: 0, r: 15, moving: false },
+        aiming: false,
+        aimStart: null,
+        aimCurrent: null,
+        pads: [],
+        hazards: [],
+
+        init() {
+          this.canvas = document.getElementById('canvas-chain');
+          this.ctx = this.canvas.getContext('2d');
+          this.bindEvents();
+          this.resetChallenge(false);
+          this.resize();
+        },
+
+        resize() {
+          if (!this.canvas) return;
+          const rect = this.canvas.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.width = rect.width;
+          this.height = rect.height;
+          this.canvas.width = Math.round(this.width * this.dpr);
+          this.canvas.height = Math.round(this.height * this.dpr);
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+          if (!this.ball.moving) this.resetBall();
+        },
+
+        resetBall() {
+          this.ball.x = this.width * 0.5;
+          this.ball.y = Math.min(this.height - 46, this.height * 0.85);
+          this.ball.vx = 0;
+          this.ball.vy = 0;
+          this.ball.moving = false;
+        },
+
+        spawnPadsAndHazards() {
+          const w = this.width || 800;
+          const h = this.height || 440;
+          this.pads = [
+            { x: w * 0.24, y: h * 0.28, r: 24, active: true },
+            { x: w * 0.5, y: h * 0.2, r: 24, active: true },
+            { x: w * 0.76, y: h * 0.3, r: 24, active: true }
+          ];
+          this.hazards = [
+            { x: w * 0.37, baseX: w * 0.37, y: h * 0.52, r: 18, amp: w * 0.08, speed: 0.024, phase: 0 },
+            { x: w * 0.64, baseX: w * 0.64, y: h * 0.48, r: 18, amp: w * 0.08, speed: 0.022, phase: 2.4 }
+          ];
+        },
+
+        resetChallenge(announce = true) {
+          this.score = 0;
+          this.combo = 0;
+          this.lives = 3;
+          this.spawnPadsAndHazards();
+          this.resetBall();
+          this.updateHUD();
+          if (announce) UI.showToast('Nuevo desafío de pases y espíritus');
+        },
+
+        updateHUD() {
+          document.getElementById('chain-score').textContent = this.score;
+          document.getElementById('chain-combo').textContent = `${this.combo} aciertos`;
+          document.getElementById('chain-lives').textContent = '⚽'.repeat(Math.max(0, this.lives)) || '0';
+          document.getElementById('chain-goal').textContent = `${this.goal} pts`;
+        },
+
+        getPt(clientX, clientY) {
+          const rect = this.canvas.getBoundingClientRect();
+          return { x: clientX - rect.left, y: clientY - rect.top };
+        },
+
+        bindEvents() {
+          const onStart = (cx, cy) => {
+            if (this.ball.moving || this.lives <= 0) return;
+            SoundEngine.ensureContext();
+            this.aiming = true;
+            this.aimStart = { x: this.ball.x, y: this.ball.y };
+            this.aimCurrent = this.getPt(cx, cy);
+          };
+
+          const onMove = (cx, cy) => {
+            if (!this.aiming) return;
+            this.aimCurrent = this.getPt(cx, cy);
+          };
+
+          const onEnd = () => {
+            if (!this.aiming) return;
+            this.aiming = false;
+            if (!this.aimStart || !this.aimCurrent) return;
+            const dx = this.aimStart.x - this.aimCurrent.x;
+            const dy = this.aimStart.y - this.aimCurrent.y;
+            let vx = dx;
+            let vy = dy;
+            if (dy < 0 && Math.abs(dy) > Math.abs(dx) * 0.5) {
+              vx = this.aimCurrent.x - this.aimStart.x;
+              vy = this.aimCurrent.y - this.aimStart.y;
+            }
+            if (vy > -15) vy = -Math.max(50, Math.abs(vx) * 0.7);
+            const dist = Math.hypot(vx, vy);
+            if (dist < 10) return;
+            const spd = Math.min(16, 7.5 + (dist / 150) * 8.5);
+            this.ball.vx = (vx / dist) * spd;
+            this.ball.vy = (vy / dist) * spd;
+            this.ball.moving = true;
+            SoundEngine.kick(false);
+          };
+
+          this.canvas.addEventListener('mousedown', (e) => {
+            if (e.button === 0) onStart(e.clientX, e.clientY);
+          });
+          window.addEventListener('mousemove', (e) => {
+            if (this.aiming) onMove(e.clientX, e.clientY);
+          });
+          window.addEventListener('mouseup', () => {
+            if (this.aiming) onEnd();
+          });
+
+          this.canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+              e.preventDefault();
+              onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: false });
+
+          this.canvas.addEventListener('touchmove', (e) => {
+            if (this.aiming && e.touches.length > 0) {
+              e.preventDefault();
+              onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: false });
+
+          this.canvas.addEventListener('touchend', (e) => {
+            if (this.aiming) {
+              e.preventDefault();
+              onEnd();
+            }
+          }, { passive: false });
+
+          document.getElementById('chain-restart-btn').addEventListener('click', () => {
+            this.resetChallenge(true);
+          });
+        },
+
+        update() {
+          const w = this.width || 800;
+          const h = this.height || 440;
+          const tNow = performance.now() * 0.001;
+
+          for (const hz of this.hazards) {
+            hz.x = hz.baseX + Math.sin(tNow * (hz.speed * 60) + hz.phase) * hz.amp;
+          }
+
+          if (!this.ball.moving) return;
+
+          this.ball.vx *= 0.992;
+          this.ball.vy *= 0.992;
+          this.ball.x += this.ball.vx;
+          this.ball.y += this.ball.vy;
+
+          if (this.ball.x - this.ball.r < 12) {
+            this.ball.x = 12 + this.ball.r;
+            this.ball.vx = Math.abs(this.ball.vx) * 0.8;
+          } else if (this.ball.x + this.ball.r > w - 12) {
+            this.ball.x = w - 12 - this.ball.r;
+            this.ball.vx = -Math.abs(this.ball.vx) * 0.8;
+          }
+
+          for (const pad of this.pads) {
+            if (!pad.active) continue;
+            const d = Math.hypot(this.ball.x - pad.x, this.ball.y - pad.y);
+            if (d <= this.ball.r + pad.r) {
+              pad.active = false;
+              this.combo += 1;
+              const pts = 35 * this.combo;
+              this.score += pts;
+              SoundEngine.hitTarget(this.combo >= 3);
+              UI.showToast(`🍃 ¡Pase encadenado! +${pts} pts (Combo x${this.combo})`);
+              this.updateHUD();
+
+              if (this.score >= this.goal) {
+                SoundEngine.victoryFanfare();
+                UI.showToast(`🏆 ¡Objetivo de ${this.goal} pts alcanzado!`);
+                this.goal += 150;
+                this.updateHUD();
+              }
+
+              if (this.pads.every((p) => !p.active)) {
+                this.score += 50;
+                this.spawnPadsAndHazards();
+                this.resetBall();
+                this.updateHUD();
+                return;
+              }
+            }
+          }
+
+          for (const hz of this.hazards) {
+            const dHz = Math.hypot(this.ball.x - hz.x, this.ball.y - hz.y);
+            if (dHz <= this.ball.r + hz.r) {
+              this.combo = 0;
+              this.lives = Math.max(0, this.lives - 1);
+              SoundEngine.missOrBlock();
+              this.updateHUD();
+              if (this.lives <= 0) {
+                UI.showToast('💫 Sin balones restantes. Pulsa "Nuevo Desafío".');
+                this.ball.moving = false;
+                this.ball.vx = 0;
+                this.ball.vy = 0;
+              } else {
+                UI.showToast('👻 ¡Un espíritu cortó el pase!');
+                this.resetBall();
+              }
+              return;
+            }
+          }
+
+          if (this.ball.y - this.ball.r < 12 || Math.hypot(this.ball.vx, this.ball.vy) < 0.7) {
+            this.resetBall();
+          }
+        },
+
+        draw() {
+          const ctx = this.ctx;
+          const w = this.width;
+          const h = this.height;
+          if (!ctx || w <= 0 || h <= 0) return;
+
+          ctx.fillStyle = '#75c24b';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = 'rgba(255, 252, 240, 0.7)';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(12, 12, w - 24, h - 24);
+
+          for (const pad of this.pads) {
+            ctx.save();
+            ctx.fillStyle = pad.active ? '#fef08a' : 'rgba(255, 255, 255, 0.25)';
+            ctx.strokeStyle = pad.active ? '#ca8a04' : 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(pad.x, pad.y, pad.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#1b3128';
+            ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(pad.active ? 'PASE' : '✓', pad.x, pad.y);
+            ctx.restore();
+          }
+
+          for (const hz of this.hazards) {
+            ctx.save();
+            ctx.fillStyle = '#2e2342';
+            ctx.beginPath();
+            ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fda4af';
+            ctx.beginPath();
+            ctx.arc(hz.x - 5, hz.y - 2, 3, 0, Math.PI * 2);
+            ctx.arc(hz.x + 5, hz.y - 2, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (this.aiming && this.aimStart && this.aimCurrent) {
+            const dx = this.aimStart.x - this.aimCurrent.x;
+            const dy = this.aimStart.y - this.aimCurrent.y;
+            let vx = dx;
+            let vy = dy;
+            if (dy < 0 && Math.abs(dy) > Math.abs(dx) * 0.5) {
+              vx = this.aimCurrent.x - this.aimStart.x;
+              vy = this.aimCurrent.y - this.aimStart.y;
+            }
+            ctx.save();
+            ctx.strokeStyle = '#fffdf7';
+            ctx.setLineDash([7, 7]);
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(this.ball.x, this.ball.y);
+            ctx.lineTo(this.ball.x + vx * 1.4, this.ball.y + vy * 1.4);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.fillStyle = '#fffdf7';
+          ctx.strokeStyle = '#1b3128';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(this.ball.x, this.ball.y, this.ball.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      /* ---------------------------------------------------------------------
+         7. BUCLE PRINCIPAL Y ARRANQUE
+         --------------------------------------------------------------------- */
+      function loop() {
+        if (AppState.activeMode === 'aim') {
+          AimGame.update();
+          AimGame.draw();
+        } else if (AppState.activeMode === 'tactics') {
+          TacticsGame.update();
+          TacticsGame.draw();
+        } else if (AppState.activeMode === 'chain') {
+          ChainGame.update();
+          ChainGame.draw();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', () => {
+        AimGame.resize();
+        TacticsGame.resize();
+        ChainGame.resize();
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        AppState.init();
+        AimGame.init();
+        TacticsGame.init();
+        ChainGame.init();
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>
